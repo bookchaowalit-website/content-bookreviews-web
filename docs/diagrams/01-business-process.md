@@ -10,7 +10,7 @@ Last reviewed: 2026-11-28 · commit `d0044f2`
 flowchart LR
   AUTHOR["owner/AI แก้ content/book-reviews/*.mdx"] --> PR["push / PR"]
   PR --> CI["CI: lint, typecheck, tests (shared 85% + vitest lines 90%), build, security scan (ตรวจอย่างเดียว ไม่ deploy)"]
-  PR -->|"Vercel Git link deploy บน push main (ตรวจ 2026-11-28; ไม่รอ CI)"| DEPLOY["Vercel production: pre-render หน้า home, list, detail, category; production = main HEAD cd3465b, deploy ล่าสุดผ่าน Vercel CLI"]
+  PR -->|"Vercel Git link deploy บน push main (ตรวจ 2026-11-28; ไม่รอ CI)"| DEPLOY["Vercel production: pre-render หน้า home, list, detail, category; production = main HEAD cd3465b, deploy ล่าสุดผ่าน Vercel Git"]
   READER["ผู้อ่าน"] --> PAGES["/, /book-reviews, /book-reviews/slug"]
   DEPLOY --> PAGES
   PAGES -->|"?category= ที่รู้จัก (หน้ารายการ/รายละเอียด)"| CAT["rewrite เป็นหน้า pre-render"]
@@ -27,7 +27,7 @@ flowchart LR
 
 Sources: `lib/mdx.ts`, `lib/markdown.tsx`, `app/api/mcp/route.ts`, `lib/mcp-tools.ts`, `next.config.ts`, `app/book-reviews/[slug]/page.tsx`, `lib/sentry.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
 
-หมายเหตุ: `PRODUCT.md` (2026-10-23) บันทึกว่า Vercel Git link ยังชี้ชื่อรีโปเก่า แต่ตรวจ Vercel API 2026-11-28 แล้ว Git link ชี้ repo นี้ production branch `main` จึง push เข้า main deploy ได้; production = main HEAD cd3465b (deploy ล่าสุดผ่าน Vercel CLI)
+หมายเหตุ: `PRODUCT.md` (2026-10-23) บันทึกว่า Vercel Git link ยังชี้ชื่อรีโปเก่า แต่ตรวจ Vercel API 2026-11-28 แล้ว Git link ชี้ repo นี้ production branch `main` จึง push เข้า main deploy ได้; production = main HEAD cd3465b (deploy ล่าสุดผ่าน Vercel Git)
 
 ## To-Be
 
