@@ -34,10 +34,9 @@ A portfolio visitor who wants to read short personal book notes in a text-first 
 - Live: https://bookreviews.bookchaowalit.com (HTTP 200 on 2026-10-23). On the live build every detail page
   (for example `/book-reviews/deep-work`) returns 404: the page read `params.slug` without awaiting the Next 16
   params Promise. The fix is on `main`.
-- Last production deploy: 2026-10-23 12:04 (+07), Vercel CLI, commit 42cee43 (the CVE patch). The Vercel project
-  `bookchaowalit-bookreviews-frontend` has a Git link naming the old repository
-  (`bookchaowalit/bookchaowalit-bookreviews-frontend`), so a push to `main` does not deploy. The L2 commits stay
-  undeployed until the owner reconnects Vercel Git to `bookchaowalit-website/content-bookreviews-web` (owner action D9).
+- The Vercel project `bookchaowalit-bookreviews-frontend` is Git-linked to this repository with production branch
+  `main`, so a push to `main` starts a production deploy (production updates once the build succeeds) (verified 2026-11-28 via the Vercel API). Production was at `main` HEAD cd3465b
+  on that date (that deploy was a Vercel CLI redeploy of `main`; later pushes deploy through the Git link). CI and the Vercel deploy run separately.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `content-bookreviews-web`, org `personal-yu0`).
 
 ## Boundaries
